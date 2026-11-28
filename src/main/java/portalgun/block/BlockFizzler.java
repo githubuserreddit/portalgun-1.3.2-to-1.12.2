@@ -36,7 +36,7 @@ public class BlockFizzler extends Block {
     public BlockFizzler() {
         super(Material.GLASS);
         setRegistryName(PortalGunMod.MODID, "fizzler");
-        setUnlocalizedName(PortalGunMod.MODID + ".fizzler");
+        setTranslationKey(PortalGunMod.MODID + ".fizzler");
         setCreativeTab(PortalGunMod.TAB);
         setHardness(0.5F);
         setSoundType(SoundType.GLASS);
@@ -104,7 +104,7 @@ public class BlockFizzler extends Block {
     }
 
     @Override
-    public void onEntityCollidedWithBlock(World world, BlockPos pos, IBlockState state, Entity entity) {
+    public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity) {
         if (world.isRemote || !(entity instanceof EntityPlayer)) {
             return;
         }

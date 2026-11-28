@@ -16,7 +16,7 @@ public class ItemPortalGun extends Item {
 
     public ItemPortalGun() {
         setRegistryName(PortalGunMod.MODID, "portal_gun");
-        setUnlocalizedName(PortalGunMod.MODID + ".portal_gun");
+        setTranslationKey(PortalGunMod.MODID + ".portal_gun");
         setCreativeTab(PortalGunMod.TAB);
         setMaxStackSize(1);
     }

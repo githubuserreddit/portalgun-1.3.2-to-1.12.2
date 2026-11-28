@@ -29,7 +29,7 @@ public class PortalGunMod {
 
     public static final CreativeTabs TAB = new CreativeTabs("portalgun") {
         @Override
-        public ItemStack getTabIconItem() {
+        public ItemStack createIcon() {
             return new ItemStack(ModItems.PORTAL_GUN);
         }
     };

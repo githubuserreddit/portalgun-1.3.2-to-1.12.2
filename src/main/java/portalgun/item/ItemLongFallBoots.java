@@ -14,7 +14,7 @@ public class ItemLongFallBoots extends ItemArmor {
     public ItemLongFallBoots() {
         super(MATERIAL, 0, EntityEquipmentSlot.FEET);
         setRegistryName(PortalGunMod.MODID, "long_fall_boots");
-        setUnlocalizedName(PortalGunMod.MODID + ".long_fall_boots");
+        setTranslationKey(PortalGunMod.MODID + ".long_fall_boots");
         setCreativeTab(PortalGunMod.TAB);
     }
 }

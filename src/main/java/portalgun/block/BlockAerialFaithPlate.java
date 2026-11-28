@@ -31,7 +31,7 @@ public class BlockAerialFaithPlate extends Block {
     public BlockAerialFaithPlate() {
         super(Material.IRON);
         setRegistryName(PortalGunMod.MODID, "aerial_faith_plate");
-        setUnlocalizedName(PortalGunMod.MODID + ".aerial_faith_plate");
+        setTranslationKey(PortalGunMod.MODID + ".aerial_faith_plate");
         setCreativeTab(PortalGunMod.TAB);
         setHardness(1.5F);
         setResistance(10.0F);
@@ -46,7 +46,7 @@ public class BlockAerialFaithPlate extends Block {
 
     @Override
     public IBlockState getStateFromMeta(int meta) {
-        return getDefaultState().withProperty(BlockHorizontal.FACING, EnumFacing.getHorizontal(meta & 3));
+        return getDefaultState().withProperty(BlockHorizontal.FACING, EnumFacing.byHorizontalIndex(meta & 3));
     }
 
     @Override
@@ -81,7 +81,7 @@ public class BlockAerialFaithPlate extends Block {
     }
 
     @Override
-    public void onEntityCollidedWithBlock(World world, BlockPos pos, IBlockState state, Entity entity) {
+    public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity) {
         if (world.isRemote || entity instanceof EntityPortal || !entity.onGround) {
             return;
         }

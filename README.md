@@ -1,6 +1,6 @@
 # Portal Gun - Forge 1.12.2 port (work in progress)
 
-Single-jar Forge 1.12.2 port of the Portal Gun mod (originally 1.3.2). Built with RetroFuturaGradle 1.4.1 / Gradle 8.12.
+Single-jar Forge 1.12.2 port of the Portal Gun mod (originally 1.3.2). Built with RetroFuturaGradle 2.0.2 / Gradle 9.2.1.
 
 ## Build
 Push to GitHub. The `Build` workflow produces `portalgun-1.0.0.jar` (Actions -> run -> Artifacts).

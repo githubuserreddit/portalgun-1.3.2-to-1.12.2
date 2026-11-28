@@ -74,11 +74,11 @@ public class EntityPortal extends Entity {
     }
 
     public EnumFacing getFacing() {
-        return EnumFacing.getFront(this.dataManager.get(FACING).intValue());
+        return EnumFacing.byIndex(this.dataManager.get(FACING).intValue());
     }
 
     public EnumFacing getUp() {
-        return EnumFacing.getFront(this.dataManager.get(UP).intValue());
+        return EnumFacing.byIndex(this.dataManager.get(UP).intValue());
     }
 
     public static Vec3d vec(EnumFacing f) {
@@ -102,8 +102,8 @@ public class EntityPortal extends Entity {
     protected void readEntityFromNBT(NBTTagCompound c) {
         UUID owner = c.hasUniqueId("PortalOwner") ? c.getUniqueId("PortalOwner") : new UUID(0L, 0L);
         setPortalData(owner, c.getInteger("PortalColor"),
-                EnumFacing.getFront(c.getInteger("PortalFacing")),
-                EnumFacing.getFront(c.getInteger("PortalUp")));
+                EnumFacing.byIndex(c.getInteger("PortalFacing")),
+                EnumFacing.byIndex(c.getInteger("PortalUp")));
     }
 
     @Override

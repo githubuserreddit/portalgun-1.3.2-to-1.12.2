@@ -44,7 +44,7 @@ public class PortalLogic {
 
         Vec3d eye = new Vec3d(player.posX, player.posY + player.getEyeHeight(), player.posZ);
         Vec3d look = player.getLookVec();
-        Vec3d end = eye.addVector(look.x * RANGE, look.y * RANGE, look.z * RANGE);
+        Vec3d end = eye.add(look.x * RANGE, look.y * RANGE, look.z * RANGE);
         RayTraceResult hit = world.rayTraceBlocks(eye, end, false, true, false);
         if (hit == null || hit.typeOfHit != RayTraceResult.Type.BLOCK || hit.sideHit == null) {
             invalid(player);
