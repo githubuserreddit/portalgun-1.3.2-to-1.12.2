@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id 'java-library'
-    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.1'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
 }
 
 version = project.mod_version
