@@ -1,4 +1,0 @@
-{ "type": "minecraft:crafting_shaped",
-  "pattern": [" P ", "IRI", "III"],
-  "key": { "P": { "item": "minecraft:piston" }, "I": { "item": "minecraft:iron_ingot" }, "R": { "item": "minecraft:redstone" } },
-  "result": { "item": "portalgun:aerial_faith_plate", "count": 1 } }

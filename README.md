@@ -1,22 +1,23 @@
-# Portal Gun - Forge 1.12.2 port (work in progress)
+# Portal Gun - Forge 1.12.2 port of iChun's Portal Gun 1.3.2.2
 
-Single-jar Forge 1.12.2 port of the Portal Gun mod (originally 1.3.2). Built with RetroFuturaGradle 2.0.2 / Gradle 9.2.1.
+Phase 1: the portal core is rewritten from the decompiled 1.3.2 classes (block based portals instead of free entities).
+Build: push to GitHub, the `Build` workflow produces the jar (JDK 21 for Gradle, JDK 8 toolchain).
 
-## Build
-Push to GitHub. The `Build` workflow produces `portalgun-1.0.0.jar` (Actions -> run -> Artifacts).
-Push a tag (e.g. `v1.0.0`) to also attach the jar to a GitHub Release.
-Local: `gradle build` with JDK 21 running Gradle (JDK 8 is auto-provisioned).
+## Faithfully ported (from the decompile)
+- Portals are two portal blocks with a TileEntity (set 0/1/2 = ceiling/floor/wall, type 1-4, top/bottom half, owner, colour),
+  paired and linked per owner exactly like `TileEntityPortalMod` (findLink, remove, removal, isSuitable, all set/type teleport cases).
+- Portal ball projectile: 5 blocks/tick in 5 steps, glass / iron bars pass-through, fizzler, water/lava, `spawnBlock` placement order
+  (wall: hit cell is the top and extends down, else up; floor/ceiling: direction from the shooter's yaw, flips if blocked).
+- Portal block placement rules (black/whitelist, glowstone, leaves, liquids), neighbour-update removal.
+- Two gun items (blue / orange) with damage 0-4: default, co-op A, co-op B, bacon (player colours), half gun. Item swaps blue/orange
+  after each shot, half guns only fire their colour, blue+orange half gun auto merge, furnace melts a gun into a half gun.
+- Original recipes recovered from `CommonProxy` (gun, boots, dye / pork chop variants).
+- Original textures (atlas, item icons, portal ball) and original portal colours.
+- Keys like the original: left mouse = blue, right mouse = orange, R = reset portals (rebindable).
+- Config `config/portalgun.cfg`.
 
-## Ported
-- Portal Gun: left click = blue, right click = orange. Portals on walls, floors, ceilings; entities, items and
-  players teleport with momentum and view rotation preserved. One blue + one orange per player.
-- Material Emancipation Grid (fizzler), Aerial Faith Plate, Long Fall Boots (no fall damage)
-- 3 music discs (Still Alive, Radio Loop, Want You Gone)
-- ALL sounds from the sound pack (323 events, `pg.*`), usable via `/playsound portalgun:pg.turret.shoot1 @p`.
-  The radio `.wav` loops were converted to `.ogg` (1.12.2 only supports ogg).
-- Clear stuck portals: `/kill @e[type=portalgun:portal]`
-
-## Not ported yet
-Turrets, high energy pellets, thermal beams, checkpoints, radio, pedestal, weighted cubes, spawners, ender dust fuel,
-portal-ball projectile, see-through portal rendering, moon portals, config file, key bindings, cross-dimension portals.
-Recipes are new (original ingredients could not be recovered).
+## Still to port (in the decompile, not yet done)
+see-through portal rendering (stencil / FBO), zoom + HUD overlays, portal spawner + redstone, moon portals, grab / EntityBlock,
+Aerial Faith Plate (real version), Fizzler (real version, modes), turrets, high energy pellets + launcher/catcher, cubes + deployer,
+radio, checkpoint, pedestal (APG), ender dust fuel, dungeon loot, /portalgun command, chunk loading of portals.
+The previous placeholder Fizzler / Aerial Faith Plate are kept until they are replaced.

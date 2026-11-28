@@ -20,7 +20,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import portalgun.ModSounds;
 import portalgun.PortalGunMod;
-import portalgun.entity.EntityPortal;
+import portalgun.entity.EntityPortalBall;
 
 /** Aerial Faith Plate: launches whatever is standing on it in the direction it faces. */
 public class BlockAerialFaithPlate extends Block {
@@ -82,7 +82,7 @@ public class BlockAerialFaithPlate extends Block {
 
     @Override
     public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity) {
-        if (world.isRemote || entity instanceof EntityPortal || !entity.onGround) {
+        if (world.isRemote || entity instanceof EntityPortalBall || !entity.onGround) {
             return;
         }
         EnumFacing f = state.getValue(BlockHorizontal.FACING);

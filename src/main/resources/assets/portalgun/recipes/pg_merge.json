@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "portalgun:portal_gun_blue",
+   "data": 4
+  },
+  {
+   "item": "portalgun:portal_gun_orange",
+   "data": 4
+  }
+ ],
+ "result": {
+  "item": "portalgun:portal_gun_blue",
+  "data": 0,
+  "count": 1
+ }
+}

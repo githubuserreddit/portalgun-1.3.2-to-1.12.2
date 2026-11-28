@@ -1,43 +1,63 @@
 package portalgun.item;
 
-import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.entity.player.EntityPlayer;
 import portalgun.PortalGunMod;
-import portalgun.PortalLogic;
 
-/** Dual portal gun. Left click = blue portal (sent by the client as a packet), right click = orange portal. */
+/**
+ * The portal gun. There are two items like in the original: the "blue" one and the "orange" one, which is simply the same gun
+ * after its last shot was orange. Damage: 0 = default colours, 1 = co-op A, 2 = co-op B, 3 = bacon gun (player colours),
+ * 4 = half gun (fires only the colour of its item).
+ */
 public class ItemPortalGun extends Item {
+    private final boolean blue;
 
-    public ItemPortalGun() {
-        setRegistryName(PortalGunMod.MODID, "portal_gun");
+    public ItemPortalGun(boolean blue) {
+        this.blue = blue;
+        setRegistryName(PortalGunMod.MODID, blue ? "portal_gun_blue" : "portal_gun_orange");
         setTranslationKey(PortalGunMod.MODID + ".portal_gun");
-        setCreativeTab(PortalGunMod.TAB);
         setMaxStackSize(1);
+        setHasSubtypes(true);
+        setMaxDamage(0);
+        if (blue) {
+            setCreativeTab(PortalGunMod.TAB);
+        }
+    }
+
+    public boolean isBlue() {
+        return this.blue;
     }
 
     @Override
-    public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
-        ItemStack stack = player.getHeldItem(hand);
-        if (hand == EnumHand.MAIN_HAND && !world.isRemote) {
-            PortalLogic.shoot(player, 1);
+    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
+        if (this.blue && this.isInCreativeTab(tab)) {
+            for (int i = 0; i < 4; i++) {
+                items.add(new ItemStack(this, 1, i));
+            }
         }
-        return new ActionResult<ItemStack>(EnumActionResult.SUCCESS, stack);
     }
 
     @Override
     public boolean onBlockStartBreak(ItemStack itemstack, BlockPos pos, EntityPlayer player) {
-        return true; // the gun never breaks blocks
+        return true;
     }
 
     @Override
-    public boolean canDestroyBlockInCreative(World world, BlockPos pos, ItemStack stack, EntityPlayer player) {
+    public boolean canDestroyBlockInCreative(net.minecraft.world.World world, BlockPos pos, ItemStack stack, EntityPlayer player) {
         return false;
+    }
+
+    /** The gun swaps between its blue and orange item while shooting; that must not replay the equip animation. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        if (!slotChanged && oldStack.getItem() instanceof ItemPortalGun && newStack.getItem() instanceof ItemPortalGun) {
+            return oldStack.getItemDamage() != newStack.getItemDamage();
+        }
+        return super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
     }
 
     @Override

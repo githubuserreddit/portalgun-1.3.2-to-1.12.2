@@ -13,13 +13,16 @@ public class RegistryHandler {
 
     @SubscribeEvent
     public static void registerBlocks(RegistryEvent.Register<Block> event) {
+        event.getRegistry().register(ModBlocks.PORTAL_MOD);
         event.getRegistry().register(ModBlocks.FIZZLER);
         event.getRegistry().register(ModBlocks.AERIAL_FAITH_PLATE);
     }
 
     @SubscribeEvent
     public static void registerItems(RegistryEvent.Register<Item> event) {
-        event.getRegistry().register(ModItems.PORTAL_GUN);
+        event.getRegistry().register(ModItems.PORTAL_GUN_BLUE);
+        event.getRegistry().register(ModItems.PORTAL_GUN_ORANGE);
+        event.getRegistry().register(ModItems.LFB_SINGLE);
         event.getRegistry().register(ModItems.LONG_FALL_BOOTS);
         event.getRegistry().register(ModItems.RECORD_STILL_ALIVE);
         event.getRegistry().register(ModItems.RECORD_RADIO_LOOP);

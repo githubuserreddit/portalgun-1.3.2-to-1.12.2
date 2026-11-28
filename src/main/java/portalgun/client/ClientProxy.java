@@ -1,12 +1,16 @@
 package portalgun.client;
 
+import net.minecraftforge.fml.client.registry.ClientRegistry;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import portalgun.CommonProxy;
-import portalgun.entity.EntityPortal;
+import portalgun.entity.EntityPortalBall;
+import portalgun.tileentity.TileEntityPortalMod;
 
 public class ClientProxy extends CommonProxy {
     @Override
     public void preInit() {
-        RenderingRegistry.registerEntityRenderingHandler(EntityPortal.class, RenderPortal::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityPortalBall.class, RenderPortalBall::new);
+        ClientRegistry.bindTileEntitySpecialRenderer(TileEntityPortalMod.class, new TESRPortalMod());
+        ClientEvents.initKeys();
     }
 }

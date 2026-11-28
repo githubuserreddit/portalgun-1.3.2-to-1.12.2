@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "portalgun:long_fall_boots"
+  }
+ ],
+ "result": {
+  "item": "portalgun:lfb_single",
+  "count": 2
+ }
+}

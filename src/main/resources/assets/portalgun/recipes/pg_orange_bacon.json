@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "portalgun:portal_gun_orange",
+   "data": 0
+  },
+  {
+   "item": "minecraft:porkchop"
+  }
+ ],
+ "result": {
+  "item": "portalgun:portal_gun_orange",
+  "data": 3,
+  "count": 1
+ }
+}

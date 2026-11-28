@@ -1,5 +1,6 @@
 itemGroup.portalgun=Portal Gun
 item.portalgun.portal_gun.name=Portal Gun
+item.portalgun.lfb_single.name=Long Fall Boot
 item.portalgun.long_fall_boots.name=Long Fall Boots
 item.portalgun.record_stillalive.name=Music Disc
 item.portalgun.record_radioloop.name=Music Disc
@@ -9,4 +10,9 @@ item.record.portalgun.radioloop.desc=Valve - Radio Loop
 item.record.portalgun.wantyougone.desc=Valve - Want You Gone
 tile.portalgun.fizzler.name=Material Emancipation Grid
 tile.portalgun.aerial_faith_plate.name=Aerial Faith Plate
-entity.portal.name=Portal
+tile.portalgun.portal_mod.name=Portal
+entity.portalgun.portal_entityball.name=Portal Ball
+key.categories.portalgun=Portal Gun
+key.portalgun.blue=Shoot blue portal
+key.portalgun.orange=Shoot orange portal
+key.portalgun.reset=Reset portals

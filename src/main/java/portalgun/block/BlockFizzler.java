@@ -23,7 +23,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import portalgun.ModSounds;
 import portalgun.PortalGunMod;
-import portalgun.PortalLogic;
+import portalgun.PortalGun;
 
 /** Material Emancipation Grid: a thin, walk-through pane that removes the portals of any player passing through it. */
 public class BlockFizzler extends Block {
@@ -108,8 +108,7 @@ public class BlockFizzler extends Block {
         if (world.isRemote || !(entity instanceof EntityPlayer)) {
             return;
         }
-        UUID id = entity.getUniqueID();
-        if (PortalLogic.removeOwnedPortals(world, id) > 0) {
+        if (PortalGun.fizzlePlayer((EntityPlayer) entity) > 0) {
             world.playSound(null, pos, ModSounds.FIZZLER_ZAP, SoundCategory.BLOCKS, 0.8F, 1.0F);
         }
     }
