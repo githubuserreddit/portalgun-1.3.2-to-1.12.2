@@ -503,6 +503,15 @@ public class TileEntityPortalMod extends TileEntity implements ITickable {
                     setPosition(entity, tep.pos.getX() + 0.5D, tep.pos.getY() + (oldY(entity) - this.pos.getY() + 0.1D), tep.pos.getZ() + 0.5D);
                     mapHorizontal(entity, typeDiff, moX, moZ);
                     entity.motionY *= -1.0D;
+                    if (entity instanceof EntityPlayer) {
+                        // The original read a player's vertical speed from the server entity, which lags behind the real fall
+                        // speed, and its exit boost fed on its own previous exit: bouncing between two floor portals kept
+                        // adding speed. The measured speed here is exact, so remember the last exit speed to get that back.
+                        double mem = PortalGun.recallExitSpeed((EntityPlayer) entity, this.world.getTotalWorldTime());
+                        if (entity.motionY < mem) {
+                            entity.motionY = mem;
+                        }
+                    }
                     if (living) {
                         entity.motionY = entity.motionY < 0.7D ? entity.motionY - entity.motionY / 20.0D : entity.motionY + entity.motionY / 12.0D;
                     } else {
@@ -514,6 +523,9 @@ public class TileEntityPortalMod extends TileEntity implements ITickable {
                         } else {
                             entity.motionY += 0.2D;
                         }
+                    }
+                    if (entity instanceof EntityPlayer) {
+                        PortalGun.rememberExitSpeed((EntityPlayer) entity, Math.min(entity.motionY, 3.9D), this.world.getTotalWorldTime());
                     }
                 } else {
                     if (this.top) {

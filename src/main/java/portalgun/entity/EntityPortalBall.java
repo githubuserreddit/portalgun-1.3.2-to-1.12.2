@@ -22,6 +22,7 @@ import net.minecraft.world.World;
 import portalgun.ModBlocks;
 import portalgun.ModSounds;
 import portalgun.PortalGun;
+import portalgun.PortalGunMod;
 import portalgun.Settings;
 import portalgun.block.BlockPortalMod;
 import portalgun.tileentity.TileEntityPortalMod;
@@ -297,8 +298,7 @@ public class EntityPortalBall extends Entity {
     }
 
     private void spawnFizzleParticle(double x, double y, double z) {
-        this.world.spawnParticle(EnumParticleTypes.REDSTONE, x + (this.rand.nextDouble() - 0.5D) * 0.3D,
-                y + (this.rand.nextDouble() - 0.5D) * 0.3D, z + (this.rand.nextDouble() - 0.5D) * 0.3D, 0.0D, 0.0D, 0.0D);
+        PortalGunMod.proxy.spawnPortalParticle(this.world, x, y, z, this.getRendColour());
     }
 
     @Override

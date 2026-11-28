@@ -180,6 +180,20 @@ public class PortalGun {
     public static void forgetPlayer(EntityPlayer p) {
         PLAYER_VEL.remove(p.getUniqueID());
         PLAYER_LAST.remove(p.getUniqueID());
+        LAST_EXIT.remove(p.getUniqueID());
+    }
+
+    // Speed a player left a floor portal with, and when. See TileEntityPortalMod (floor -> floor).
+    private static final Map<UUID, double[]> LAST_EXIT = new HashMap<UUID, double[]>();
+
+    /** Speed (blocks/tick, upwards) the player last left a floor portal with, if that was recent; else 0. */
+    public static double recallExitSpeed(EntityPlayer p, long worldTime) {
+        double[] e = LAST_EXIT.get(p.getUniqueID());
+        return e != null && worldTime - e[1] < 100.0D ? e[0] : 0.0D;
+    }
+
+    public static void rememberExitSpeed(EntityPlayer p, double speed, long worldTime) {
+        LAST_EXIT.put(p.getUniqueID(), new double[] {speed, worldTime});
     }
 
     public static double[] getVelocity(Entity e) {
