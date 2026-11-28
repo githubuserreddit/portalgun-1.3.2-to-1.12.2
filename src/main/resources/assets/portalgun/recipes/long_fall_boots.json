@@ -1,0 +1,4 @@
+{ "type": "minecraft:crafting_shaped",
+  "pattern": ["W W", "I I"],
+  "key": { "W": { "item": "minecraft:wool", "data": 0 }, "I": { "item": "minecraft:iron_ingot" } },
+  "result": { "item": "portalgun:long_fall_boots", "count": 1 } }

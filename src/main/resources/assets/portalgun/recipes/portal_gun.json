@@ -1,0 +1,5 @@
+{ "type": "minecraft:crafting_shaped",
+  "pattern": ["III", "EDR", "I  "],
+  "key": { "I": { "item": "minecraft:iron_ingot" }, "E": { "item": "minecraft:ender_pearl" },
+           "D": { "item": "minecraft:diamond" }, "R": { "item": "minecraft:redstone" } },
+  "result": { "item": "portalgun:portal_gun", "count": 1 } }

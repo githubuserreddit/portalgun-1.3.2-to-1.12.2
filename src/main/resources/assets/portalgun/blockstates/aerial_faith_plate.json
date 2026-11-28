@@ -1,0 +1,6 @@
+{ "variants": {
+    "facing=north": { "model": "portalgun:aerial_faith_plate" },
+    "facing=east":  { "model": "portalgun:aerial_faith_plate", "y": 90 },
+    "facing=south": { "model": "portalgun:aerial_faith_plate", "y": 180 },
+    "facing=west":  { "model": "portalgun:aerial_faith_plate", "y": 270 }
+} }

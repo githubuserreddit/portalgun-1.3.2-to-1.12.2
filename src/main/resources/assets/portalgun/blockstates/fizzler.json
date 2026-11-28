@@ -1,0 +1,4 @@
+{ "variants": {
+    "axis=x": { "model": "portalgun:fizzler_x" },
+    "axis=z": { "model": "portalgun:fizzler_z" }
+} }

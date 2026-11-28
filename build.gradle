@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.1'
+}
+
+version = project.mod_version
+group = project.root_package
+
+base {
+    archivesName.set(project.mod_id)
+}
+
+java {
+    toolchain {
+        // Minecraft 1.12.2 runs on Java 8; Gradle itself runs on Java 21.
+        languageVersion.set(JavaLanguageVersion.of(8))
+    }
+}
+
+minecraft {
+    mcVersion.set('1.12.2')
+    mcpMappingChannel.set('stable')
+    mcpMappingVersion.set('39')
+    useDependencyAccessTransformers.set(true)
+    username.set('Developer')
+    extraRunJvmArguments.add('-ea:' + group)
+}
+
+repositories {
+    maven {
+        name 'CleanroomMC Maven'
+        url 'https://maven.cleanroommc.com'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

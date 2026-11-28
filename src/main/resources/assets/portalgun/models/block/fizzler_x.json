@@ -1,0 +1,10 @@
+{
+  "textures": { "fizz": "portalgun:blocks/fizzler", "particle": "portalgun:blocks/fizzler" },
+  "elements": [
+    { "from": [0, 0, 7], "to": [16, 16, 9],
+      "faces": {
+        "north": { "texture": "#fizz" },
+        "south": { "texture": "#fizz" }
+      } }
+  ]
+}

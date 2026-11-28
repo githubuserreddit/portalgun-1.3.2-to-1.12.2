@@ -1,0 +1,12 @@
+itemGroup.portalgun=Portal Gun
+item.portalgun.portal_gun.name=Portal Gun
+item.portalgun.long_fall_boots.name=Long Fall Boots
+item.portalgun.record_stillalive.name=Music Disc
+item.portalgun.record_radioloop.name=Music Disc
+item.portalgun.record_wantyougone.name=Music Disc
+item.record.portalgun.stillalive.desc=Valve - Still Alive
+item.record.portalgun.radioloop.desc=Valve - Radio Loop
+item.record.portalgun.wantyougone.desc=Valve - Want You Gone
+tile.portalgun.fizzler.name=Material Emancipation Grid
+tile.portalgun.aerial_faith_plate.name=Aerial Faith Plate
+entity.portal.name=Portal

@@ -1,0 +1,14 @@
+{
+  "textures": { "top": "portalgun:blocks/afp_top", "side": "portalgun:blocks/afp_side", "particle": "portalgun:blocks/afp_side" },
+  "elements": [
+    { "from": [0, 0, 0], "to": [16, 2, 16],
+      "faces": {
+        "down":  { "texture": "#side" },
+        "up":    { "texture": "#top" },
+        "north": { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#side" },
+        "east":  { "texture": "#side" }
+      } }
+  ]
+}
