@@ -19,6 +19,7 @@ public class Settings {
     public static Configuration config;
 
     public static int seeThroughPortals = 1;
+    public static int seeThroughPortalsDelay = 25;
     public static int canShootPortalsThroughGlass = 1;
     public static int portalWhitelist = 0;
     public static int enableSounds = 1;
@@ -51,6 +52,8 @@ public class Settings {
         String c = "general";
         seeThroughPortals = config.getInt("seeThroughPortals", c, 1, 0, 2,
                 "0 = portals are solid coloured, 1 = see through portals, 2 = see through portals with fast refresh");
+        seeThroughPortalsDelay = config.getInt("seeThroughPortalsDelay", c, 25, 0, 1000,
+                "Delay (in milliseconds) between the updates of each portal's see through image, one portal at a time. Lower = more resource heavy!");
         canShootPortalsThroughGlass = config.getBoolean("canShootPortalsThroughGlass", c, true, "Can you shoot portals through glass?") ? 1 : 0;
         portalWhitelist = config.getBoolean("portalWhitelist", c, false, "Is the portal placement list a whitelist instead of a blacklist?") ? 1 : 0;
         enableSounds = config.getBoolean("enableSounds", c, true, "Enable mod sounds?") ? 1 : 0;

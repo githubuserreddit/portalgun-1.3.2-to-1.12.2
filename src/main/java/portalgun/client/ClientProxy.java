@@ -8,6 +8,11 @@ import portalgun.tileentity.TileEntityPortalMod;
 
 public class ClientProxy extends CommonProxy {
     @Override
+    public void onPortalLinked(TileEntityPortalMod tep) {
+        PortalView.markDirty(tep);
+    }
+
+    @Override
     public void spawnPortalParticle(net.minecraft.world.World world, double x, double y, double z, int colour) {
         net.minecraft.client.Minecraft.getMinecraft().effectRenderer.addEffect(new ParticlePortal(world, x, y, z, colour));
     }

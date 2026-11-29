@@ -48,6 +48,7 @@ public class TileEntityPortalMod extends TileEntity implements ITickable {
     public boolean setup = false;
     public boolean firstUpdate = true;
     public boolean portalling = false;
+    private boolean wasLinked = false;
     public String owner = "def";
 
     public NBTTagCompound nbt = null;
@@ -254,6 +255,52 @@ public class TileEntityPortalMod extends TileEntity implements ITickable {
         return 0.0F;
     }
 
+    public double getXCenter() {
+        if (this.set == 2) {
+            if (this.type == 2) {
+                return 0.95D;
+            }
+            if (this.type == 4) {
+                return 0.05D;
+            }
+        }
+        return 0.5D;
+    }
+
+    public double getYCenter() {
+        if (this.set == 0) {
+            return 0.95D;
+        }
+        if (this.set == 1) {
+            return 0.05D;
+        }
+        return 0.5D;
+    }
+
+    public double getZCenter() {
+        if (this.set == 2) {
+            if (this.type == 1) {
+                return 0.05D;
+            }
+            if (this.type == 3) {
+                return 0.95D;
+            }
+        }
+        return 0.5D;
+    }
+
+    /** Is there a clear line from the entity's eyes to the middle of this portal (or does it end at the portal's own block)? */
+    public boolean canEntityBeSeen2(Entity entity) {
+        net.minecraft.util.math.Vec3d from = new net.minecraft.util.math.Vec3d(entity.posX, entity.posY + entity.getEyeHeight(), entity.posZ);
+        net.minecraft.util.math.Vec3d to = new net.minecraft.util.math.Vec3d(
+                (this.tepPair == null ? this.pos.getX() : (this.pos.getX() + this.tepPair.pos.getX()) / 2) + this.getXCenter(),
+                (this.tepPair == null ? this.pos.getY() : (this.pos.getY() + this.tepPair.pos.getY()) / 2) + this.getYCenter(),
+                (this.tepPair == null ? this.pos.getZ() : (this.pos.getZ() + this.tepPair.pos.getZ()) / 2) + this.getZCenter());
+        net.minecraft.util.math.RayTraceResult mop = this.world.rayTraceBlocks(from, to);
+        return mop == null || (mop.entityHit == null
+                && this.world.getBlockState(mop.getBlockPos().offset(mop.sideHit)).getBlock() == ModBlocks.PORTAL_MOD);
+    }
+
     public int renderColour() {
         return this.cHex;
     }
@@ -283,6 +330,16 @@ public class TileEntityPortalMod extends TileEntity implements ITickable {
         }
         if (this.world.isRemote) {
             resolveClientReferences();
+            if (this.setup && !this.top) {
+                boolean linked = this.tepLink != null && this.tepLink.setup;
+                if (linked != this.wasLinked) {
+                    this.wasLinked = linked;
+                    if (linked) {
+                        portalgun.PortalGunMod.proxy.onPortalLinked(this);
+                        portalgun.PortalGunMod.proxy.onPortalLinked(this.tepLink);
+                    }
+                }
+            }
             return;
         }
 
