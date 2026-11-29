@@ -57,6 +57,7 @@ public class PortalView {
     public static int renderLevel;
 
     private static boolean active;
+    private static TileEntityPortalMod viewSource;
     private static float camRoll;
     private static float camBase;
 
@@ -86,6 +87,11 @@ public class PortalView {
         public int texture() {
             return this.fb.framebufferTexture;
         }
+    }
+
+    /** True for the portal (either half) the current picture is being taken from. */
+    public static boolean isViewSource(TileEntityPortalMod tep) {
+        return viewSource != null && (tep == viewSource || tep == viewSource.tepPair);
     }
 
     private static String key(TileEntityPortalMod tep) {
@@ -320,6 +326,7 @@ public class PortalView {
             mc.gameSettings.thirdPersonView = 0;
             mc.gameSettings.showDebugInfo = false;
             mc.setRenderViewEntity(cam);
+            viewSource = lookout;
             camRoll = c.roll;
             camBase = c.base;
             active = true;
@@ -333,6 +340,7 @@ public class PortalView {
             return false;
         } finally {
             active = false;
+            viewSource = null;
             mc.setRenderViewEntity(oldView != null ? oldView : player);
             mc.renderGlobal = oldGlobal;
             mc.displayWidth = w;

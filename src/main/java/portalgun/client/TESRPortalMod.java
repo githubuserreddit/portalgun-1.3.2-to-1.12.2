@@ -51,6 +51,9 @@ public class TESRPortalMod extends TileEntitySpecialRenderer<TileEntityPortalMod
         if (!tep.setup || !PortalView.canSee(tep, living)) {
             return;
         }
+        if (PortalView.renderLevel > 0 && PortalView.isViewSource(tep)) {
+            return; // the camera stands inside this portal, do not draw it into its own picture
+        }
         Tessellator tess = Tessellator.getInstance();
         BufferBuilder buf = tess.getBuffer();
         GlStateManager.disableLighting();
@@ -59,8 +62,9 @@ public class TESRPortalMod extends TileEntitySpecialRenderer<TileEntityPortalMod
 
         // see-through image: top half of the picture for the top block, bottom half for the bottom block (swapped for ceilings)
         boolean upper = tep.set == 0 ? !tep.top : tep.top;
-        double tv0 = upper ? 1.0D : 0.5D;
-        double tv1 = upper ? 0.5D : 0.0D;
+        // the oval is masked into the lower two thirds of the texture (683 x 1355 of 683 x 2048), so only 0 - 0.66 is sampled
+        double tv0 = upper ? 0.66D : 0.33D;
+        double tv1 = upper ? 0.33D : 0.0D;
 
         GlStateManager.pushMatrix();
         GlStateManager.translate(x + 0.5D, y + 0.5D, z + 0.5D);
