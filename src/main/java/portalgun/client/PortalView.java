@@ -181,9 +181,13 @@ public class PortalView {
         return new Vec3d(tep.getPos().getX() + 0.5D + o.x, tep.getPos().getY() + 0.5D + o.y, tep.getPos().getZ() + 0.5D + o.z);
     }
 
-    private static Vec3d normalisedViewVec(TileEntityPortalMod tep, EntityPlayer viewer) {
+    private static Vec3d normalisedViewVec(TileEntityPortalMod tep, EntityPlayer viewer, float pt) {
         Vec3d f = focalVec(tep);
-        return new Vec3d(f.x - viewer.posX, f.y - (viewer.posY + viewer.getEyeHeight()), f.z - viewer.posZ).normalize();
+        // interpolated like the real camera, so the picture moves smoothly instead of in 20 Hz steps
+        double vx = viewer.prevPosX + (viewer.posX - viewer.prevPosX) * pt;
+        double vy = viewer.prevPosY + (viewer.posY - viewer.prevPosY) * pt;
+        double vz = viewer.prevPosZ + (viewer.posZ - viewer.prevPosZ) * pt;
+        return new Vec3d(f.x - vx, f.y - (vy + viewer.getEyeHeight()), f.z - vz).normalize();
     }
 
     private static Vec3d reverseRotateVec(TileEntityPortalMod tep, Vec3d v) {
@@ -208,9 +212,9 @@ public class PortalView {
         float base;
     }
 
-    private static Cam computeCamera(TileEntityPortalMod lookin, TileEntityPortalMod lookout, EntityPlayer player, boolean overrideSee) {
+    private static Cam computeCamera(TileEntityPortalMod lookin, TileEntityPortalMod lookout, EntityPlayer player, boolean overrideSee, float pt) {
         Vec3d focal = focalVec(lookout);
-        Vec3d look = rotatedViewVec(lookout, reverseRotateVec(lookin, normalisedViewVec(lookin, player)));
+        Vec3d look = rotatedViewVec(lookout, reverseRotateVec(lookin, normalisedViewVec(lookin, player, pt)));
         float yaw = (float) (Math.atan2(look.z, look.x) - 1.57D) * 57.29578F;
         float pitch = (float) Math.atan2(look.y, Math.sqrt(look.x * look.x + look.z * look.z)) * -57.29578F;
         float straightyaw = yRot(lookout) * 90;
@@ -282,7 +286,7 @@ public class PortalView {
             return false;
         }
         EntityPlayerSP player = mc.player;
-        Cam c = computeCamera(lookin, lookout, player, overrideSee);
+        Cam c = computeCamera(lookin, lookout, player, overrideSee, partialTicks);
 
         ++renderLevel;
         Entity oldView = mc.getRenderViewEntity();
@@ -462,13 +466,20 @@ public class PortalView {
                 if (txUpdateIndex >= list.size()) {
                     txUpdateIndex = 0;
                 }
+                // each texture (owner + colour) must only ever be written from ONE portal, otherwise two sources overwrite each other
+                Map<String, TileEntityPortalMod> canonical = new HashMap<String, TileEntityPortalMod>();
+                for (TileEntityPortalMod t : list) {
+                    if (!t.isInvalid() && t.setup && !t.top && t.getLink() != null && !canonical.containsKey(key(t))) {
+                        canonical.put(key(t), t);
+                    }
+                }
                 for (int i = 0; i < list.size(); ++i) {
                     if (txUpdateIndex >= list.size()) {
                         txUpdateIndex = 0;
                     }
                     TileEntityPortalMod tep = list.get(txUpdateIndex);
                     ++txUpdateIndex;
-                    if (tep.isInvalid() || tep.getLink() == null) {
+                    if (tep.isInvalid() || tep.getLink() == null || canonical.get(key(tep)) != tep) {
                         continue;
                     }
                     if (updateTexture(pt, getOrCreateTx(tep), tep, tep.tepLink != null ? tep.tepLink : tep.getLink(), false)) {
